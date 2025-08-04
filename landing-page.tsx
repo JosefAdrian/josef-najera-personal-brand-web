@@ -57,19 +57,16 @@ export default function Component() {
 
     try {
       // Envía los datos a tu webhook de n8n
-      await fetch(
-        "https://n8n-railway-josef-production.up.railway.app/webhook/enviar-guia",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            fullName,
-            email,
-          }),
-        }
-      );
+      await fetch("https://n8n.josefnajera.com/webhook/enviar-guia", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName,
+          email,
+        }),
+      });
 
       // Redirect to thank you page instead of showing inline success
       window.location.href = "/thank-you";
